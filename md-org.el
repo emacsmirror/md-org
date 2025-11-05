@@ -56,13 +56,13 @@
 ;; I wished for markdown files to be loaded as Org files. So that works.
 ;; Along the way a few other useful functions fell out.
 ;; 
-;; - md-org-find-readme    - for the templates.
-;; - md-org-find-file      - Does the work for find-readme.
-;; - md-org-buffer         - Because I could.
-;; - md-org-md-region      - Because it was easy after buffer->org.
-;; - md-org-shell-command-on-buffer - because I needed it above.
 ;; - md-org-file           - converts files. - I started there.
-;; 
+;; - md-org-shell-command-on-buffer - I needed it for the buffer version.
+;; - md-org-buffer         - Because I could.
+;; - md-org-md-region      - Because it was easy after buffer.
+;; - md-org-find-file      - Does the work for find-readme.
+;; - md-org-find-readme    - For the Persp-topics templates.
+;;
 ;;; Code:
 
 (require 'f)
@@ -159,9 +159,9 @@ the file is loaded as markdown."
             (shell-command pandoc buffer-name)
             (org-mode)))))))
 
-(defun md-org-file (md-file org-file &optional wrap-lines)
+(defun md-org-file (md-file org-file &optional wrap-preserve)
   "Convert MD-FILE to ORG-FILE.
-If WRAP-LINES is t then do so.
+If WRAP-PRESERVE is t then do so.
 
 This requires `pandoc' to be installed on your system."
   (interactive
@@ -170,10 +170,10 @@ This requires `pandoc' to be installed on your system."
     (read-file-name "Org file name:")))
   
   (let* ((pandoc (executable-find "pandoc"))
-         (arg-format "pandoc -f markdown -t org %s -o %s %s")
-         (wrap-lines (if wrap-lines
-                         "--wrap=preserve"
-                       ""))
+         (arg-format (concat
+                      (md-org-make-pandoc-cmd wrap-preserve)
+                      " -o %s %s"))
+         
          (is-md (f-file? md-file))
          (convert-it (and pandoc is-md)))
 
