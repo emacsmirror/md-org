@@ -102,8 +102,8 @@ Adds WRAP-PRESERVE if set. Directs to OUTPUT-BUFFER if given."
 (defun md-org-buffer (&optional buffer wrap-preserve)
   "Convert a markdown BUFFER to a new org buffer.
 If WRAP-PRESERVE is set changes the pandoc command accordingly.
-Defaults to converting the current buffer. Creates a new buffer with the
-same name, but with an .org extension."
+Defaults to converting the current buffer. Creates a new buffer
+with the same name, but with an .org extension."
   (interactive)
   (let* ((buffer (or buffer (current-buffer)))
          (name (buffer-name buffer))
@@ -187,7 +187,7 @@ This requires `pandoc' to be installed on your system."
 
     (if convert-it
         (shell-command
-         (format arg-format wrap-lines org-file md-file)))))
+         (format arg-format wrap-preserve org-file md-file)))))
 
 (provide 'md-org)
 ;;; md-org.el ends here
