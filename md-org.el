@@ -6,7 +6,7 @@
 ;; Package-Requires: ((emacs "29.1") (f "0.21.0"))
 ;; Keywords: convenience
 ;; URL: https://codeberg.org/ZeniesQis/md-org.git
-;; Version: 0.1
+;; Version: 0.2
 ;; SPDX-License-Identifier: GPL-2.0-or-later
 ;; Separator: -
 
@@ -24,9 +24,9 @@
 ;; along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 ;;; Commentary:
-;; 
+;;
 ;; A few ways to convert Markdown into Org.
-;; 
+;;
 ;; Convert markdown files on load, from a buffer, a region or one file into
 ;; another. A small interface to Pandoc to avoid looking at Markdown.
 ;;
@@ -49,13 +49,13 @@
 ;; I think that covers most things people want to do.  There is one
 ;; option everywhere and that is `wrap-preserve'  if true that option
 ;; will be added to the pandoc command.
-;; 
+;;
 ;; In addition to everything else, I wanted a better experience with
 ;; Readme files. Markdown to be specific. The templates have the
 ;; ability to find a README.md or .org and load them as wished.
 ;; I wished for markdown files to be loaded as Org files. So that works.
 ;; Along the way a few other useful functions fell out.
-;; 
+;;
 ;; - md-org-file           - converts files. - I started there.
 ;; - md-org-shell-command-on-buffer - I needed it for the buffer version.
 ;; - md-org-buffer         - Because I could.
@@ -78,7 +78,7 @@ This requires `pandoc' to be installed on your system."
   (let* ((is-md (f-file? "README.md"))
          (is-org (f-file? "README.org"))
          (convert-it (and is-md convert (not is-org))))
-    
+
     (if convert-it
         (md-org-find-file "README.md" wrap-preserve)
       (if is-org
@@ -110,7 +110,7 @@ with the same name, but with an .org extension."
          (extension (file-name-extension name))
          (base-name (file-name-base name))
          (new-name (format "%s.org" base-name)))
-    
+
     (if (equal extension "md")
         (progn
           (md-org-shell-command-on-buffer
@@ -135,17 +135,17 @@ If called interactively prompts for a file name.
 If file is not markdown the file is simply loaded.
 If the file is markdown but pandoc is not available then
 the file is loaded as markdown."
-  
+
   (interactive
    (list
     (read-file-name "File name:")))
 
   (let ((pandoc (executable-find "pandoc"))
         (markdown (equal (file-name-extension filename) "md")))
-    
+
     (if (not markdown)
         (find-file filename)
-      
+
       (if (not pandoc)
           (progn
             (message "Md-Org: Unable to convert %s without pandoc." filename)
@@ -168,12 +168,12 @@ This requires `pandoc' to be installed on your system."
    (list
     (read-file-name "Markdown file name:")
     (read-file-name "Org file name:")))
-  
+
   (let* ((pandoc (executable-find "pandoc"))
          (arg-format (concat
                       (md-org-make-pandoc-cmd wrap-preserve)
                       " -o %s %s"))
-         
+
          (is-md (f-file? md-file))
          (convert-it (and pandoc is-md)))
 
