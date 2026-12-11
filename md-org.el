@@ -6,7 +6,7 @@
 ;; Package-Requires: ((emacs "29.1") (f "0.21.0"))
 ;; Keywords: convenience
 ;; URL: https://codeberg.org/ZeniesQis/md-org.git
-;; Version: 0.2
+;; Version: 0.3
 ;; SPDX-License-Identifier: GPL-2.0-or-later
 ;; Separator: -
 

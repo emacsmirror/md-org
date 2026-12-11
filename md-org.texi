@@ -14,7 +14,7 @@
 @finalout
 @titlepage
 @title 
-@author Erica Lina Qi (Zenie) <EricaLinaQi@@posteo.com>
+@author Erica Lina Qi
 @end titlepage
 
 @contents
@@ -34,7 +34,7 @@ Md-Org -- Markdown to Org conversion.
 
 * Introduction::
 * The motivation::
-* README, Markdown or Org: README Markdown or Org. 
+* README@comma{} Markdown or Org: README Markdown or Org. 
 * Pandoc::
 * The functions.: The functions. 
 * Summary::
@@ -50,7 +50,7 @@ A few ways to convert Markdown into Org.
 @menu
 * Introduction::
 * The motivation::
-* README, Markdown or Org: README Markdown or Org. 
+* README@comma{} Markdown or Org: README Markdown or Org. 
 * Pandoc::
 * The functions.: The functions. 
 * Summary::
@@ -59,41 +59,41 @@ A few ways to convert Markdown into Org.
 @node Introduction
 @section Introduction
 
-Convert markdown files on load, from a buffer, a region or one file into
+Convert markdown files on load@comma{} from a buffer@comma{} a region or one file into
 another. A small interface to Pandoc to avoid looking at Markdown.
 
-I had a need in another project, and a frustration reading ugly Markdown
+I had a need in another project@comma{} and a frustration reading ugly Markdown
 READMEs.
 
 @node The motivation
 @section The motivation
 
 The motivation was my project @uref{https://codeberg.org/ZeniesQis/persp-topics.git, persp-topics}. It really needed to not
-worry about READMEs Markdown or Org. I also had a personal need, as I
-read through the Melpa README.md, to have something more readable.
+worry about READMEs Markdown or Org. I also had a personal need@comma{} as I
+read through the Melpa README.md@comma{} to have something more readable.
 
 @node README Markdown or Org
-@section README, Markdown or Org
+@section README@comma{} Markdown or Org
 
-READMEs are so much nicer in Org, wouldn't it be nice if they were all
+READMEs are so much nicer in Org@comma{} wouldn't it be nice if they were all
 Org files? I hadn't much of a clue how to do this. It turns out that it
-is easy work for @uref{https://pandoc.org, Pandoc}. I started with converting a file, then I wanted
+is easy work for @uref{https://pandoc.org, Pandoc}. I started with converting a file@comma{} then I wanted
 to do a buffer. Then I found @uref{https://yummymelon.com/devnull/converting-a-markdown-region-to-org-revisited.html, Charles Choi's post} on doing regions which
 was almost the same as what I was doing for buffers. I decided I didn't
-want org files everywhere so I figured out how to read, convert and load
+want org files everywhere so I figured out how to read@comma{} convert and load
 them directly into a buffer.  The function @samp{md-org-find-file} is just like
-find-file except when it finds a markdown file. If @samp{pandoc} is available,
+find-file except when it finds a markdown file. If @samp{pandoc} is available@comma{}
 it will convert the file into Org on load.
 
 So this little side quest turned into a family of functions and they
 deserved a home.
 
-They are all very similar, It is mostly Emacs buffer manipulations.
+They are all very similar@comma{} It is mostly Emacs buffer manipulations.
 
 @node Pandoc
 @section Pandoc
 
-@uref{https://pandoc.org, Pandoc} can, and did, solve this problem.
+@uref{https://pandoc.org, Pandoc} can@comma{} and did@comma{} solve this problem.
 
 The functions are just different ways of using pandoc to get the Org
 document from and to where you want it.
@@ -101,7 +101,7 @@ document from and to where you want it.
 @node The functions
 @section The functions.
 
-They are all interactive, so they are generally useful I think.
+They are all interactive@comma{} so they are generally useful I think.
 
 @itemize
 @item
