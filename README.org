@@ -2,13 +2,23 @@
 
 A few ways to convert Markdown into Org.
 
-** Introduction 
+** Introduction
 
 Convert markdown files on load, from a buffer, a region or one file into
 another. A small interface to Pandoc to avoid looking at Markdown.
 
 I had a need in another project, and a frustration reading ugly Markdown
 READMEs.
+
+** Installation.
+
+Md-Org is available on my =Zelpa= package archive.
+Follow the directions here at [[https://zeniesqis.codeberg.page/zelpa/][ZeniesQis.codeberg.page/zelpa]]
+to add it to your =package-archives-alist=.
+
+Then install as normal using =package-install=, =list-packages= or =use-package=.
+
+You will also need to have =Pandoc= installed.
 
 ** The motivation
 
@@ -45,7 +55,7 @@ document from and to where you want it.
 They are all interactive, so they are generally useful I think.
 
  - =md-org-find-readme= - for the templates.
- - =md-org-find-file=         - Does the work for find-readme. 
+ - =md-org-find-file=         - Does the work for find-readme.
  - =md-org-region=           - Because it was easy after the buffer version.
  - =md-org-md-buffer=     - Because I could.
  - =md-org-shell-command-on-buffer= - because I needed it above.
@@ -54,7 +64,7 @@ They are all interactive, so they are generally useful I think.
 ** Summary
 
 These seemed to be generally useful functions so I extracted them from
-=Persp-topics= and created this little package. 
+=Persp-topics= and created this little package.
 
 Enjoy!
 

@@ -14,7 +14,7 @@
 @finalout
 @titlepage
 @title 
-@author Erica Lina Qi
+@author Erica Lina Qi (Zenie) <EricaLinaQi@@posteo.com>
 @end titlepage
 
 @contents
@@ -33,6 +33,7 @@
 Md-Org -- Markdown to Org conversion.
 
 * Introduction::
+* Installation.: Installation. 
 * The motivation::
 * README@comma{} Markdown or Org: README Markdown or Org. 
 * Pandoc::
@@ -49,6 +50,7 @@ A few ways to convert Markdown into Org.
 
 @menu
 * Introduction::
+* Installation.: Installation. 
 * The motivation::
 * README@comma{} Markdown or Org: README Markdown or Org. 
 * Pandoc::
@@ -64,6 +66,17 @@ another. A small interface to Pandoc to avoid looking at Markdown.
 
 I had a need in another project@comma{} and a frustration reading ugly Markdown
 READMEs.
+
+@node Installation
+@section Installation.
+
+Md-Org is available on my @samp{Zelpa} package archive.
+Follow the directions here at @uref{https://zeniesqis.codeberg.page/zelpa/, ZeniesQis.codeberg.page/zelpa}
+to add it to your @samp{package-archives-alist}.
+
+Then install as normal using @samp{package-install}@comma{} @samp{list-packages} or @samp{use-package}.
+
+You will also need to have @samp{Pandoc} installed.
 
 @node The motivation
 @section The motivation
@@ -107,7 +120,7 @@ They are all interactive@comma{} so they are generally useful I think.
 @item
 @samp{md-org-find-readme} - for the templates.
 @item
-@samp{md-org-find-file}         - Does the work for find-readme. 
+@samp{md-org-find-file}         - Does the work for find-readme.
 @item
 @samp{md-org-region}           - Because it was easy after the buffer version.
 @item
@@ -122,7 +135,7 @@ They are all interactive@comma{} so they are generally useful I think.
 @section Summary
 
 These seemed to be generally useful functions so I extracted them from
-@samp{Persp-topics} and created this little package. 
+@samp{Persp-topics} and created this little package.
 
 Enjoy!
 
